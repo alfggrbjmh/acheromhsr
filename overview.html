@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overview - Acheron | Honkai: Star Rail Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific styles for Overview page, could be moved to style.css */
+        .overview-content {
+            display: flex;
+            gap: 4rem;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+        }
+
+        .stats-container {
+            flex: 1;
+            padding-right: 2rem;
+            z-index: 2;
+        }
+
+        .stat-item {
+            margin-bottom: 2rem;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        .stat-bar-bg {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+            border-radius: 2px;
+        }
+
+        .stat-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-red));
+            border-radius: 2px;
+            width: 0%;
+            /* Animate width */
+            transition: width 1.5s ease-out;
+        }
+
+        .ability-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .ability-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .ability-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.07);
+            border-color: var(--accent-purple);
+        }
+
+        .ability-title {
+            font-family: var(--font-heading);
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .ability-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Responsive adjustments for overview */
+        @media (max-width: 768px) {
+            .overview-content {
+                flex-direction: column;
+                padding-top: 2rem;
+            }
+
+            .stats-container {
+                padding-right: 0;
+                width: 100%;
+            }
+
+            .ability-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-effects">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <img src="img/cihi.png" alt="Acheron Logo" class="logo-img">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="overview.html" class="active">Overview</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="info.html">Info</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="overview-content">
+            <div class="stats-container">
+                <h2 class="hero-title" style="font-size: 3rem; margin-bottom: 3rem;">Combat Analysis</h2>
+
+                <div class="stat-item">
+                    <span class="stat-label">Path: Nihility</span>
+                    <div class="stat-bar-bg">
+                        <div class="stat-bar-fill" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <div class="stat-item">
+                    <span class="stat-label">Combat Element: Lightning</span>
+                    <div class="stat-bar-bg">
+                        <div class="stat-bar-fill" style="width: 85%"></div>
+                    </div>
+                </div>
+
+                <div class="ability-grid">
+                    <div class="ability-card">
+                        <h3 class="ability-title">Slashed Dream Cries in Red</h3>
+                        <p class="ability-desc">Ultimate: Creates a localized domain that deals massive Lightning DMG to
+                            all enemies.</p>
+                    </div>
+                    <div class="ability-card">
+                        <h3 class="ability-title">Octobolt Flash</h3>
+                        <p class="ability-desc">Skill: Unleashes lightning strikes against multiple targets, applying
+                            debuffs.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-right">
+                <!-- Reuse the same character image for consistency -->
+                <div class="character-image-container">
+                    <img src="img/acheron.png" alt="Acheron Character" class="character-img">
+                    <div class="overlay-gradient"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Simple script to animate bars on load
+        window.onload = function () {
+            setTimeout(() => {
+                const bars = document.querySelectorAll('.stat-bar-fill');
+                bars.forEach(bar => {
+                    // Reset to 0 then animate to target width (simulated by just keeping the inline style effectively)
+                    // Actually, let's make it expand
+                    const targetWidth = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = targetWidth;
+                    }, 100);
+                });
+            }, 100);
+        };
+    </script>
+</body>
+
+</html>

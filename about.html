@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Acheron | Honkai: Star Rail Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific styles for About page */
+        .about-content {
+            display: flex;
+            width: 100%;
+            min-height: 80vh;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 5%;
+        }
+
+        .about-text-container {
+            max-width: 800px;
+            text-align: center;
+            z-index: 2;
+            background: rgba(11, 4, 18, 0.85);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .quote {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--accent-red);
+            font-style: italic;
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .lore-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .lore-highlight {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Character image styling for this page - subtle background */
+        .bg-character {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.15;
+            object-fit: cover;
+            object-position: top center;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .about-text-container {
+                padding: 1.5rem;
+                margin-top: 2rem;
+            }
+
+            .quote {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Override Body/Main Overflow for Desktop Scrolling */
+        body {
+            overflow-y: auto !important;
+            height: auto !important;
+        }
+
+        main {
+            overflow: visible !important;
+            height: auto !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-effects">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+
+    <!-- Background Character Image -->
+    <img src="img/acheron.png" alt="" class="bg-character">
+
+    <header>
+        <div class="logo">
+            <img src="img/cihi.png" alt="Acheron Logo" class="logo-img">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="overview.html">Overview</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="info.html">Info</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="about-content">
+            <div class="about-text-container">
+                <span class="quote">"I weep for the departed."</span>
+
+                <h2 class="hero-title" style="font-size: 2.5rem; margin-bottom: 2rem;">The Emanator</h2>
+
+                <p class="lore-text">
+                    A drifter claiming to be a <span class="lore-highlight">Galaxy Ranger</span>. Her true identity is
+                    shrouded in mystery, known only to a select few as an Emanator of <span
+                        class="lore-highlight">Nihility</span>.
+                </p>
+
+                <p class="lore-text">
+                    She wanders the cosmos alone, carrying a long sword that she rarely unsheathes. Her past is a
+                    tapestry of forgotten memories and lost worlds. To those who have witnessed her true power, she is
+                    the embodiment of nothingness itself—a force that erases existence, leaving only silence in its
+                    wake.
+                </p>
+
+                <p class="lore-text">
+                    Unlike others who tread the Path of Nihility, she does not seek to destroy for the sake of
+                    destruction. Instead, she bears the weight of "non-existence" with a solemn grace.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

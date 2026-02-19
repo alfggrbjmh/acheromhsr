@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Info - Acheron | Honkai: Star Rail Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .info-content {
+            display: flex;
+            gap: 4rem;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+        }
+
+        .info-container {
+            flex: 1;
+            padding-right: 2rem;
+            z-index: 2;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .info-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid var(--accent-red);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            transition: all 0.3s ease;
+        }
+
+        .info-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .info-value {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 768px) {
+            .info-content {
+                flex-direction: column;
+                padding-top: 2rem;
+            }
+
+            .info-container {
+                padding-right: 0;
+                width: 100%;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-effects">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <img src="img/cihi.png" alt="Acheron Logo" class="logo-img">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="overview.html">Overview</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="info.html" class="active">Info</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="info-content">
+            <div class="info-container">
+                <h2 class="hero-title" style="font-size: 3rem; margin-bottom: 3rem;">Character Values</h2>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Rarity</span>
+                        <div class="info-value">★★★★★</div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Path</span>
+                        <div class="info-value">The Nihility</div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Combat Type</span>
+                        <div class="info-value">Lightning</div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Affiliation</span>
+                        <div class="info-value">Galaxy Rangers</div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">English VA</span>
+                        <div class="info-value">Allegra Clark</div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Japanese VA</span>
+                        <div class="info-value">Miyuki Sawashiro</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-right">
+                <div class="character-image-container">
+                    <img src="img/acheron.png" alt="Acheron Character" class="character-img">
+                    <div class="overlay-gradient"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
